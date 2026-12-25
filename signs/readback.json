@@ -1,0 +1,56 @@
+{
+ "consent": {
+  "signed_text": "Before you start, please read this. This app sends your video to a company named Sign-Speak. Their software reads your signing. Then you see the words signed back to you. After that, this app asks the company to delete your video. The company can use what it gets to improve its services and to train its AI. You must be 13 or older. This is for everyday messages. It is not for medical, legal, money or emergency matters. If you agree, tick the box and press the blue button.",
+  "avatar": "default-female",
+  "made": "2026-12-25",
+  "seconds": 32.6,
+  "read_back": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Before you start, please read this. This app sends your video to the company's software, which reads your signing. Then you will see the words translated back from your signing. After that, this app asks the company to delete your video. The company can use what they get to improve their services and train their AI. You must be 13 or older. This is for everyday messages only. It's not for medical, legal, money, or emergency matters. If you agree, check the box and press the blue button.",
+    "confidence": 0.96
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Before you start, please read this: this app sends your video to the company's software, which reads your sign. After that, this app asks the company to delete your video. Companies can use what they receive to improve their services and train their AI. You must be 13 or older. This is for everyday messages only. It is not for medical, legal, financial, or emergency matters. If you agree, check the box and press the blue button.",
+    "confidence": 0.98
+   }
+  ]
+ },
+ "start": {
+  "signed_text": "To begin, press the blue button and sign your message. When you finish, press the button again. You can also try an example without a camera.",
+  "avatar": "default-female",
+  "made": "2026-12-25",
+  "seconds": 9.8,
+  "read_back": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Start by clicking the blue button and signing your message. When you're done, click the button again. You can also try it without a camera.",
+    "confidence": 0.95
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Start by clicking the blue button and signing your message. When you're done, click the button again to stop. You can also try displaying it without a camera.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "check": {
+  "signed_text": "Watch each video. Is this what you signed? If yes, press the blue button. If no, sign it again or fix the words. You can share when every part is approved.",
+  "avatar": "default-female",
+  "made": "2026-12-25",
+  "seconds": 10.8,
+  "read_back": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Watch each video. This is what you signed. If it's correct, click the blue button. If not, sign it again or fix the word. You can share it when every part is approved.",
+    "confidence": 0.86
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Watch each video. Is this what you're signing? If yes, click the blue button. If no, sign it again or fix the word. You can share it when every part is approved.",
+    "confidence": 0.87
+   }
+  ]
+ }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signback: see your message before they do</title>
+<meta name="description" content="Sign a message in ASL. Signback shows you, in ASL, what the software understood. Nothing is sent until you approve it.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Crect width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%231f4fd8%27/%3E%3Cpath d=%27M7 3H4a2 2 0 0 0 0 4h3%27 stroke=%27white%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Signback</h1>
+  <p>Sign a message. See what the software understood, signed back to you. Approve it, then share it.</p>
+</header>
+<main>
+  <section id="nokey" hidden>
+    <h2 tabindex="-1">This is a hackathon entry, not a public service</h2>
+    <p>Signback was built for the IRIS 5 Hackathon. This page carries no Sign-Speak key of its own, so it cannot read or sign anything yet.</p>
+    <ul>
+      <li><strong>Judges:</strong> please open the prototype link in the submission form. It carries a key for judging.</li>
+      <li><strong>Developers:</strong> paste your own publishable Sign-Speak key here. The README shows how to run Signback yourself.</li>
+    </ul>
+    <form id="keyform">
+      <label for="key">Publishable Sign-Speak key</label>
+      <input id="key" type="password" autocomplete="off" required placeholder="s8k_pk_..." aria-describedby="keyhelp keyerror">
+      <button class="main">Use this key</button>
+    </form>
+    <p id="keyerror" class="bad" role="alert"></p>
+    <p id="keyhelp" class="small">The key stays in this tab and is only sent to Sign-Speak. Secret keys (s8k_sk_) are refused, because they do not belong in a browser.</p>
+  </section>
+
+  <section id="consent" hidden>
+    <h2 tabindex="-1">Before you start</h2>
+    <div class="split">
+      <figure class="asl">
+        <video controls playsinline muted preload="none" poster="signs/consent.jpg" aria-label="This screen in ASL">
+          <source src="signs/consent.mp4" type="video/mp4">
+        </video>
+        <figcaption>This screen in ASL, signed by a Sign-Speak avatar. The written text is the full version.</figcaption>
+      </figure>
+      <div>
+        <p>Signback uses Sign-Speak to read signing and to sign words back. Please read this first.</p>
+        <ul>
+          <li>The video you record, or the sample clip, is sent to Sign-Speak to be read. The words it finds are sent again, so an avatar can sign them back to you.</li>
+          <li>Signback asks Sign-Speak to delete your uploaded video as soon as it has been read.</li>
+          <li>When you share your message, your choices (which reading was right, and any words you fixed) are sent to Sign-Speak as feedback.</li>
+          <li>Sign-Speak's terms let it use what it receives to run and improve its services, including to train its AI.</li>
+          <li>You must be 13 or older. If you are under 18, a parent or guardian must agree for you.</li>
+          <li>Signback is for everyday messages. It is not for medical, legal, financial or emergency matters, or for dealing with the police.</li>
+        </ul>
+      </div>
+    </div>
+    <form id="consentform">
+      <label class="check" for="agree"><input id="agree" type="checkbox" required> <span>I have read this. I agree to the Sign-Speak <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">End User License Agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and to sending my video and words to Sign-Speak.</span></label>
+      <button class="main">Agree and continue</button>
+    </form>
+    <p class="small">Nothing is sent before you agree.</p>
+  </section>
+
+  <section id="start" hidden>
+    <div class="stage" id="stage" hidden>
+      <video id="cam" muted playsinline aria-label="Your camera"></video>
+      <div id="count" aria-hidden="true"></div>
+      <div id="light" hidden>Recording</div>
+    </div>
+    <figure class="asl" id="howstart">
+      <video controls playsinline muted preload="none" poster="signs/start.jpg" aria-label="How to start, in ASL">
+        <source src="signs/start.mp4" type="video/mp4">
+      </video>
+      <figcaption>How to start, in ASL (Sign-Speak avatar)</figcaption>
+    </figure>
+    <div class="row">
+      <button id="rec" class="main">Sign a message</button>
+      <button id="sample">No camera? Try a sample</button>
+    </div>
+    <details>
+      <summary>Add names or a topic (optional)</summary>
+      <label for="hint">Names, places or words the software should expect</label>
+      <input id="hint" maxlength="200" placeholder="Mr. Alvarez, apartment 4C, radiator">
+    </details>
+    <p class="small">The sample is a Sign-Speak avatar signing a short message to a landlord. It takes about a minute, because every reading is signed back.</p>
+    <p class="small">Your video goes to Sign-Speak to be read. Signback asks Sign-Speak to delete the upload as soon as it has been read.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="preview" hidden></div>
+
+  <section id="check" hidden>
+    <h2 id="checktitle" tabindex="-1">Is this what you signed?</h2>
+    <p id="samplenote" hidden></p>
+    <figure class="asl small-asl">
+      <video controls playsinline muted preload="none" poster="signs/check.jpg" aria-label="How to check, in ASL">
+        <source src="signs/check.mp4" type="video/mp4">
+      </video>
+      <figcaption>How to check, in ASL (Sign-Speak avatar)</figcaption>
+    </figure>
+    <ol id="phrases"></ol>
+    <div id="out">
+      <h2>Your message</h2>
+      <p id="final"></p>
+      <div class="row">
+        <button id="share" class="main" disabled>Share message</button>
+        <button id="show" disabled>Show it large</button>
+        <button id="again">Start over</button>
+      </div>
+      <p id="why" class="small"></p>
+    </div>
+  </section>
+</main>
+<dialog id="big" aria-labelledby="bigtext"><p id="bigtext"></p><button id="bigclose">Close</button></dialog>
+<footer>
+  <p>Signback is for everyday messages. It is not an interpreter. For medical, legal or emergency conversations, ask for a qualified one.</p>
+  <p class="small">A hackathon prototype built on the Sign-Speak API. The signing avatars are Sign-Speak's.</p>
+</footer>
+</body>
+</html>
