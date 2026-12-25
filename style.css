@@ -16,7 +16,7 @@ button:disabled { background:#e6e3db; border-color:#c4bfb2; color:#6b675d; curso
 #count { position:absolute; inset:0; display:grid; place-items:center; font-size:9rem; font-weight:800; color:#fff; text-shadow:0 2px 20px #000 }
 #light { position:absolute; inset:0; border:10px solid #e02b2b; border-radius:16px; color:#fff; font-weight:700; padding:10px 14px; text-shadow:0 1px 6px #000 }
 #status { min-height:1.6em; font-weight:600 } #status.bad, p.bad { color:#a31515 } p.bad { font-weight:600; min-height:1.2em }
-#nokey, #consent { max-width:68ch } #nokey li, #consent li { margin:.45em 0 } #nokey h2:focus, #consent h2:focus { outline:none }
+#nokey, #consentform, #consent > .small { max-width:68ch } #nokey li, #consent li { margin:.45em 0 } #nokey h2:focus, #consent h2:focus { outline:none }
 .check { display:flex; gap:14px; align-items:flex-start; font-weight:400; margin:1em 0 }
 .check input { width:28px; min-height:28px; height:28px; flex:none; margin-top:2px; padding:0; accent-color:var(--blue) }
 a { color:var(--blue) }
@@ -34,7 +34,7 @@ figure .words { margin:.5em 0; min-height:1.5em } figure button { width:100% }
 dialog { border:0; border-radius:16px; max-width:92vw; padding:40px } #bigtext { font-size:clamp(2rem, 6vw, 4rem); line-height:1.25; margin:0 0 30px }
 #status.busy::before { content:""; display:inline-block; width:.9em; height:.9em; margin-right:.5em; vertical-align:-.1em; border:3px solid var(--line); border-top-color:var(--blue); border-radius:50%; animation:turn 1s linear infinite }
 @keyframes turn { to { transform:rotate(360deg) } }
-.split { display:grid; grid-template-columns:minmax(260px, 380px) 1fr; gap:24px; align-items:start } .split ul { margin-top:.3em; padding-left:1.2em }
+.split { display:grid; grid-template-columns:minmax(260px, 380px) minmax(0, 62ch); gap:28px; align-items:start } .split ul { margin-top:.3em; padding-left:1.2em } .split p { margin-top:0 }
 @media (max-width:760px) { .split { grid-template-columns:1fr } }
 .asl { max-width:420px; margin:0 0 14px } .asl video { aspect-ratio:45/32; background:#f4f4ef; border:2px solid var(--line) }
 .asl figcaption { font-weight:400; font-size:.9rem; color:var(--soft); margin:6px 0 0 } .small-asl { max-width:300px }
