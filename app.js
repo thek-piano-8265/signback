@@ -39,7 +39,12 @@ if (link.key) {
 
 function show(id) {
   for (const s of ["nokey", "consent", "start"]) $(s).hidden = s !== id;
-  $(id).querySelector("h2")?.focus();
+  const heading = $(id).querySelector("h2");
+  if (heading) return heading.focus();
+  // The start screen has no heading of its own. Go back to the top and put focus on the first action,
+  // so that nobody is left half way down the page with focus on a button that is gone.
+  scrollTo(0, 0);
+  $("rec").focus({ preventScroll: true });
 }
 function route() {
   if (!gate.key) {
